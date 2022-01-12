@@ -4,7 +4,7 @@ Like deleting old SimBrief flight plan packages or old acars positions reports. 
 
 You may want to do the same, we do have only digital copies here of course, below you can find some example queries to achieve this. Please check the time amounts I used and change according to your needs.
 
-### Cleaning Old Acars Positions Reports
+### Cleaning Old Acars Position Reports
 ```sql
 DELETE
 FROM acars
