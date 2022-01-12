@@ -63,15 +63,26 @@ FROM subfleet_rank
 WHERE rank_id NOT IN (SELECT id FROM ranks);
 ```
 
-### Crap TypeRating <> Subfleet & User Relationship Entries
+### Crap TypeRating <> Subfleet Relationship Entries
 ```sql
 DELETE
 FROM typerating_subfleet
 WHERE subfleet_id NOT IN (SELECT id FROM subfleets);
 
 DELETE
+FROM typerating_subfleet
+WHERE typerating_id NOT IN (SELECT id FROM typeratings)
+```
+
+### Crap TypeRating <> User Relationship Entries
+```sql
+DELETE
 FROM typerating_user
 WHERE user_id NOT IN (SELECT id FROM users);
+
+DELETE
+FROM typerating_user
+WHERE typerating_id NOT IN (SELECT id FROM typeratings)
 ```
 
 ### Crap User <> Award Relationship Entries
