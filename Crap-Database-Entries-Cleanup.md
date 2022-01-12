@@ -8,7 +8,9 @@ You can have some automation for cleaning them up periodically, like maybe every
 
 ⚠️ As a general reminder, I advise having a database backup before conducting delete operations. ⚠️ 
 
-Personally I have them in my cron tasks, some running every night some each month, so I am ok with deleting old and useless records.
+## SQL Queries for Database cleanup
+
+Personally I have them in my cron tasks, some running every night some each month, so I am ok with deleting old and useless records. Below you can find the simplified versions of the queries I use.
 
 ### Crap Acars Entries
 ```sql
@@ -37,3 +39,43 @@ WHERE flight_id NOT IN (SELECT id FROM flights);
 DELETE
 FROM flight_fare
 WHERE fare_id NOT IN (SELECT id FROM fares);
+
+## Crap Subfleet <> Fare Relationship Entries
+```sql
+DELETE
+FROM subfleet_fare
+WHERE subfleet_id NOT IN (SELECT id FROM subfleets);
+
+DELETE
+FROM subfleet_fare
+WHERE fare_id NOT IN (SELECT id FROM fares);
+```
+
+### Crap Subfleet <> Rank Relationship Entries
+```sql
+DELETE
+FROM subfleet_rank
+WHERE subfleet_id NOT IN (SELECT id FROM subfleets);
+
+DELETE
+FROM subfleet_rank
+WHERE rank_id NOT IN (SELECT id FROM ranks);
+```
+
+### Crap TypeRating <> Subfleet & User Relationship Entries
+```sql
+DELETE
+FROM typerating_subfleet
+WHERE subfleet_id NOT IN (SELECT id FROM subfleets);
+
+DELETE
+FROM typerating_user
+WHERE user_id NOT IN (SELECT id FROM users);
+```
+
+### Crap Custom User (Profile) Field Entries
+```sql
+DELETE
+FROM user_field_values
+WHERE user_id NOT IN (SELECT id FROM users);
+```
