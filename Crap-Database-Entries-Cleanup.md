@@ -1,14 +1,14 @@
-## Why do we need this ?
+**Why do we need this ?**
 
 Simple, because they are not being deleted by v7 itself. Honestly they are harmless and only occupy database space. Unfortunately this can change easily, like when you start using those relationship with some addons/modules or when you try to export/import database tables those nice harmless records become a problem.
 
-## OK, What can be done ?
+**OK, What can be done ?**
 
 You can have some automation for cleaning them up periodically, like maybe every night with cron or weekly, monthly it is up you as the admin of the VA. Also you can use the queries here at your database workbench tool whenever you need to. Technically there will be no difference between a cron/automation and a manual cleanup.
 
 ⚠️ As a general reminder, I advise having a database backup before conducting delete operations. ⚠️ 
 
-## SQL Queries for Database cleanup
+**SQL Queries for Database cleanup**
 
 Personally I have them in my cron tasks, some running every night some each month, so I am ok with deleting old and useless records. Below you can find the simplified versions of the queries I use.
 
