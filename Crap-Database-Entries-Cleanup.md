@@ -80,3 +80,25 @@ DELETE
 FROM user_field_values
 WHERE user_id NOT IN (SELECT id FROM users);
 ```
+
+### Crap Journal Entries
+```sql
+DELETE
+FROM journals
+WHERE `morphed_type` LIKE '%Airline' AND `morphed_id` NOT IN (SELECT id FROM airlines);
+
+DELETE
+FROM journals
+WHERE `morphed_type` LIKE '%User' AND `morphed_id` NOT IN (SELECT id FROM users);
+```
+
+### Crap Journal Transaction Entries
+```sql
+DELETE
+FROM journal_transactions
+WHERE journal_id NOT IN (SELECT id FROM journals);
+
+DELETE 
+FROM journal_transactions
+WHERE ref_model LIKE '%Pirep' AND ref_model_id NOT IN (SELECT id FROM pireps);
+```
