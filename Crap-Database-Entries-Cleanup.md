@@ -39,6 +39,7 @@ WHERE flight_id NOT IN (SELECT id FROM flights);
 DELETE
 FROM flight_fare
 WHERE fare_id NOT IN (SELECT id FROM fares);
+```
 
 ## Crap Subfleet <> Fare Relationship Entries
 ```sql
