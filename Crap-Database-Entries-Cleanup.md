@@ -74,6 +74,17 @@ FROM typerating_user
 WHERE user_id NOT IN (SELECT id FROM users);
 ```
 
+### Crap User <> Award Relationship Entries
+```sql
+DELETE
+FROM user_awards
+WHERE user_id NOT IN (SELECT id FROM users);
+
+DELETE
+FROM user_awards
+WHERE award_id NOT IN (SELECT id FROM awards);
+```
+
 ### Crap Custom User (Profile) Field Entries
 ```sql
 DELETE
